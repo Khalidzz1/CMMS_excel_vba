@@ -1,0 +1,94 @@
+﻿logical_entity;source_sheet;source_range;field;description;key_or_role;notes
+SparePart;TB_Stock;A6:K30;part_reference;Référence de la pièce de rechange.;Logical key;Référence reprise dans les mouvements et la consommation.
+SparePart;TB_Stock;A6:K30;designation;Désignation de la pièce.;;
+SparePart;TB_Stock;A6:K30;family;Famille de pièces.;;
+SparePart;TB_Stock;A6:K30;current_stock;Stock calculé = entrées - sorties.;Derived;Calcul basé sur Mouvements.
+SparePart;TB_Stock;A6:K30;unit_price;Prix unitaire.;;Devise affichée dans le classeur : MAD.
+SparePart;TB_Stock;A6:K30;stock_status;Statut calculé : rupture / rouge / orange / vert.;Derived;Dépend du stock, du SS et du PC.
+SparePart;TB_Stock;A6:K30;replenishment_qty;Quantité recommandée à commander.;Derived;Basée sur Qe et l’écart au point de commande.
+SparePart;TB_Stock;A6:K30;stock_value;Valeur du stock.;Derived;Stock actuel × prix unitaire.
+StockPolicy;Caracteristiques;A7:W31;part_reference;Référence de la pièce.;Logical key;Correspond à TB_Stock et Data_Conso.
+StockPolicy;Caracteristiques;A7:W31;monthly_consumption;Historique mensuel de consommation.;;Présenté en colonnes mensuelles.
+StockPolicy;Caracteristiques;A7:W31;annual_consumption;Consommation annuelle estimée.;Derived;Extrapolation à partir des mois renseignés.
+StockPolicy;Caracteristiques;A7:W31;average_monthly_consumption;Consommation mensuelle moyenne.;Derived;Calcul sur les mois non vides.
+StockPolicy;Caracteristiques;A7:W31;consumption_stddev;Écart-type de consommation mensuelle.;Derived;Utilisé pour le stock de sécurité.
+StockPolicy;Caracteristiques;A7:W31;service_factor_z;Coefficient Z lié au taux de service.;Derived;Lookup dans Parametres.
+StockPolicy;Caracteristiques;A7:W31;safety_stock_ss;Stock de sécurité.;Derived;Formule documentée : Z × σc.
+StockPolicy;Caracteristiques;A7:W31;reorder_point_pc;Point de commande.;Derived;Formule documentée : SS + Cm × délai.
+StockPolicy;Caracteristiques;A7:W31;economic_order_qty_qe;Quantité économique.;Derived;Formule de Wilson selon paramètres du classeur.
+StockPolicy;Caracteristiques;A7:W31;lead_time_months;Délai moyen d’approvisionnement.;;Paramètre partagé.
+StockPolicy;Caracteristiques;A7:W31;unit_price;Prix unitaire.;;Repris du tableau de stock.
+MonthlyConsumption;Data_Conso;A1:M25;part_reference;Référence de la pièce.;Logical key;Une ligne par référence.
+MonthlyConsumption;Data_Conso;A1:M25;consumption_by_month;Quantité consommée pour un mois donné.;;Stockage physique large : une colonne par mois.
+StockMovement;Mouvements;A6:K41+;movement_date;Date du mouvement.;;
+StockMovement;Mouvements;A6:K41+;movement_time;Heure du mouvement.;;
+StockMovement;Mouvements;A6:K41+;movement_type;ENTREE ou SORTIE.;;
+StockMovement;Mouvements;A6:K41+;part_reference;Référence de la pièce.;Logical foreign key;"Référence logique vers SparePart; pas de contrainte relationnelle."
+StockMovement;Mouvements;A6:K41+;designation;Désignation de la pièce au moment du mouvement.;;
+StockMovement;Mouvements;A6:K41+;quantity;Quantité entrée ou sortie.;;"Positive dans le journal; le sens est porté par movement_type."
+StockMovement;Mouvements;A6:K41+;unit_price;Prix unitaire du mouvement.;;
+StockMovement;Mouvements;A6:K41+;total_value;Valeur du mouvement.;Derived;Quantité × prix unitaire.
+StockMovement;Mouvements;A6:K41+;user_login;Utilisateur ayant saisi le mouvement.;Logical foreign key;"Texte de login; pas de contrainte relationnelle."
+StockMovement;Mouvements;A6:K41+;machine_or_area;Machine / atelier concerné.;;
+StockMovement;Mouvements;A6:K41+;comment;Commentaire libre.;;"Utilisé par modFicheDI pour lister les sorties citées dans la fiche PDF ; ne calcule pas automatiquement le coût PDR de la DI."
+MaintenancePlan;MP_Plans;A7:D73;section;Section ou sous-ensemble technique.;;
+MaintenancePlan;MP_Plans;A7:D73;intervention;Opération préventive.;;
+MaintenancePlan;MP_Plans;A7:D73;periodicity;Périodicité (J/S/M/T/SA).;;J=jour, S=semaine, M=mois, T=trimestre, SA=semestre selon libellés du classeur.
+MaintenancePlan;MP_Plans;A7:D73;prescriptions_parts;Prescriptions, pièces et consignes.;;
+PreventiveExecution;MP_Suivi;A13:H30+;execution_id;Identifiant MP généré par le numéro de ligne.;Logical key;Pas de séquence indépendante.
+PreventiveExecution;MP_Suivi;A13:H30+;execution_date;Date de réalisation.;;
+PreventiveExecution;MP_Suivi;A13:H30+;machine;Machine concernée.;Logical foreign key;"Libellé texte pouvant être rapproché de Machine.machine_id ; pas de clé étrangère."
+PreventiveExecution;MP_Suivi;A13:H30+;intervention;Opération réalisée.;;
+PreventiveExecution;MP_Suivi;A13:H30+;periodicity;Périodicité déclarée.;;
+PreventiveExecution;MP_Suivi;A13:H30+;technician;Intervenant.;Logical foreign key;Texte libre / utilisateur.
+PreventiveExecution;MP_Suivi;A13:H30+;component_state;État du composant : OK ou NOK.;;
+PreventiveExecution;MP_Suivi;A13:H30+;observations;Observations de réalisation.;;
+InterventionRequest;DI;A13:K300+;request_id;Numéro de demande DI généré par le numéro de ligne.;Logical key;Pas de séquence indépendante.
+InterventionRequest;DI;A13:K300+;request_date;Date de déclaration.;;
+InterventionRequest;DI;A13:K300+;machine;Équipement concerné.;Logical foreign key;"Libellé texte pouvant être rapproché de Machine.machine_id ; pas de clé étrangère."
+InterventionRequest;DI;A13:K300+;reporter;Déclarant.;;
+InterventionRequest;DI;A13:K300+;description;Description de la panne ou du besoin.;;
+InterventionRequest;DI;A13:K300+;priority;Priorité 1/2/3 avec libellé.;;
+InterventionRequest;DI;A13:K300+;status;Ouverte / En cours / Fermee.;;
+InterventionRequest;DI;A13:K300+;technician;Intervenant affecté.;;
+InterventionRequest;DI;A13:K300+;close_date;Date de clôture.;;
+InterventionRequest;DI;A13:K300+;labor_duration_hours;Temps passé en heures.;;
+InterventionRequest;DI;A13:K300+;spare_parts_cost;Coût des pièces de rechange.;;Saisi manuellement dans DICloturer.
+EquipmentType;Equipements;A8:D22;equipment_type;Type / famille de machine.;;Inventaire agrégé du parc.
+EquipmentType;Equipements;A8:D22;fleet_count;Nombre d’équipements du type.;;
+EquipmentType;Equipements;A8:D22;criticality_class;Classe de criticité Pareto.;;
+EquipmentType;Equipements;A8:D22;preventive_action;Action préventive associée à la criticité.;;
+Machine;Equipements;A25:D47;machine_id;Identifiant d’une machine individuelle.;Logical key;Liste des machines individuelles et état dans la même feuille.
+Machine;Equipements;A25:D47;status;État de la machine.;;
+EquipmentTechnicalSpecification;Equipements;A49:B64;technical_specification;Données techniques constructeur.;;Zone descriptive.
+User;Data_Users;A1:F8+;login;Identifiant de connexion.;Logical key;Aucune valeur de compte n’est publiée.
+User;Data_Users;A1:F8+;full_name;Nom complet.;;
+User;Data_Users;A1:F8+;role;Administrateur / Responsable / Technicien.;;
+User;Data_Users;A1:F8+;password_hash;Empreinte du mot de passe calculée par HashMDP.;;Ne pas exporter les empreintes existantes.
+User;Data_Users;A1:F8+;last_login;Dernière connexion.;;
+User;Data_Users;A1:F8+;active;Compte actif ou désactivé.;;
+UserDirectory;Utilisateurs;A7:C14+;login;Identifiant utilisateur.;Logical reference;Vue visible en doublon de Data_Users.
+UserDirectory;Utilisateurs;A7:C14+;full_name;Nom complet.;;
+UserDirectory;Utilisateurs;A7:C14+;role;Rôle.;;
+ApplicationParameters;Parametres;A6:C27;planning_year;Année du plan préventif.;;
+ApplicationParameters;Parametres;A6:C27;target_service_level;Taux de service cible.;;
+ApplicationParameters;Parametres;A6:C27;history_start_date;Début de l’historique de consommation.;;
+ApplicationParameters;Parametres;A6:C27;ordering_cost;Coût de passation d’une commande.;;
+ApplicationParameters;Parametres;A6:C27;holding_rate;Taux de possession.;;
+ApplicationParameters;Parametres;A6:C27;lead_time;Délai moyen de livraison.;;
+ApplicationParameters;Parametres;A6:C27;labor_hourly_cost;Coût horaire main-d’œuvre.;;
+ApplicationParameters;Parametres;A6:C27;machine_output_rate;Cadence moyenne de la machine.;;
+ApplicationParameters;Parametres;A6:C27;service_factor_lookup;Table taux de service → coefficient Z.;;
+MaintenanceKPI;KPI;A8:G56;machine_type;Type de machine agrégé.;;
+MaintenanceKPI;KPI;A8:G56;fleet_count;Nombre de machines.;;
+MaintenanceKPI;KPI;A8:G56;failure_count;Nombre de pannes.;;
+MaintenanceKPI;KPI;A8:G56;downtime_hours;Durée d’arrêt totale en heures.;;
+MaintenanceKPI;KPI;A8:G56;mean_down_time;MDT moyen.;Derived / imported;Valeurs historiques agrégées.
+MaintenanceKPI;KPI;A8:G56;mean_time_between_failures;MTBF.;Derived / imported;Valeurs historiques agrégées.
+MaintenanceKPI;KPI;A8:G56;availability;Disponibilité.;Derived / imported;Valeurs historiques agrégées.
+MaintenanceKPI;KPI;A8:G56;failure_category_metrics;Indicateurs par famille de panne.;;
+MaintenanceKPI;KPI;A8:G56;parts_waiting_time;Temps d’attente des pièces avant réparation.;;
+MaintenanceKPI;KPI;A8:G56;preventive_gain_estimates;Estimation des gains du préventif.;;
+MaintenanceKPI;KPI;A8:G56;live_gmao_indicators;Indicateurs de suivi alimentés par stock et DI.;;
+Machine;Equipements;A25:D47;last_preventive_date;Date de dernière maintenance préventive.;;Colonne présente dans la liste des machines individuelles.
+Machine;Equipements;A25:D47;observation;Observation relative à la machine.;;Colonne présente dans la liste des machines individuelles.

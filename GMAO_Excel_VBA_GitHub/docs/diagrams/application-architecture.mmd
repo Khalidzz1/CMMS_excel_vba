@@ -1,0 +1,25 @@
+flowchart TB
+    UI[Excel worksheets and form buttons]
+    SESSION[modMain / ThisWorkbook<br/>session, login, navigation]
+    UTILS[modUtil<br/>hash helper, sheet protection, lookup, alerts]
+    STOCK[modStock + modConso<br/>inventory and consumption rules]
+    MP[modMP<br/>preventive planning and execution]
+    DI[modDI + modFicheDI<br/>work requests and PDF sheets]
+    ADMIN[modAdmin<br/>user administration]
+    KPI[KPI worksheets and 3 charts]
+    DATA[(Workbook worksheet storage)]
+    UI --> SESSION
+    SESSION --> UTILS
+    UI --> STOCK
+    UI --> MP
+    UI --> DI
+    UI --> ADMIN
+    STOCK --> UTILS
+    MP --> UTILS
+    DI --> UTILS
+    SESSION <--> DATA
+    STOCK <--> DATA
+    MP <--> DATA
+    DI <--> DATA
+    ADMIN <--> DATA
+    DATA --> KPI

@@ -1,0 +1,2 @@
+Sensitive-string scan results: No configured source identifiers found.
+NOTE: manual review is still required before publication.

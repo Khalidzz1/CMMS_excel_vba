@@ -1,0 +1,242 @@
+[
+  {
+    "path": ".editorconfig",
+    "bytes": 169,
+    "sha256": "f969074b87bc7bcb8d499d2eb5071f8eb57342eafc021e4044281d1c83ce34ab"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 195,
+    "sha256": "e358d4e6fdfc427537b8952b29e7ab63f2e9188f17b1d071c20e5719b7f57b6b"
+  },
+  {
+    "path": "README.fr.md",
+    "bytes": 5322,
+    "sha256": "95b7ad4db397689527abe989623157ff36fe06a1b064a5984c53c2f9ee733aff"
+  },
+  {
+    "path": "README.md",
+    "bytes": 7071,
+    "sha256": "b54cf6d72772fa16bc7b7941797d731b08e3759e5127876336ac3fced55ac4ee"
+  },
+  {
+    "path": "SECURITY_SCAN.txt",
+    "bytes": 129,
+    "sha256": "e9cb386673b82c487bfcb569e4251829e0e1ac83b76063699e115145e34e63a0"
+  },
+  {
+    "path": "docs/data-dictionary/data-dictionary.csv",
+    "bytes": 9570,
+    "sha256": "09451686e1ce8f21b83e7e3857269557c9e9977f68e37dd9cb25a5a6a17bd5c3"
+  },
+  {
+    "path": "docs/data-model.md",
+    "bytes": 5728,
+    "sha256": "a813e27f0eb5783b09bcc1ae46dda9aca6342b76f7b57c4d5d3e13edbf939362"
+  },
+  {
+    "path": "docs/diagrams/README.md",
+    "bytes": 617,
+    "sha256": "2789d30f87aad940ece40864d0d5d534b8e4440aed08492ccf96ba0ebbfafdb6"
+  },
+  {
+    "path": "docs/diagrams/application-architecture.mmd",
+    "bytes": 760,
+    "sha256": "a86da97d89ff7564a2e43f7f0a5c72cd1cc7a6100a69aa61419ccbf5fb451c86"
+  },
+  {
+    "path": "docs/diagrams/logical-data-model.dot",
+    "bytes": 14629,
+    "sha256": "3689998debf3f18bfbfb39fd031f97aa7cca3e553987613bc743b3b140e7f729"
+  },
+  {
+    "path": "docs/diagrams/logical-data-model.drawio",
+    "bytes": 43466,
+    "sha256": "44a5c8aed9a518dc3ed5403fecded639d797caae9f8f96edd97b7de2ca58f1e7"
+  },
+  {
+    "path": "docs/diagrams/logical-data-model.mmd",
+    "bytes": 3539,
+    "sha256": "21bc8daa04853d7116b2a048f0c655e4d0879f699fe9691158a5f588709fbdf4"
+  },
+  {
+    "path": "docs/diagrams/logical-data-model.png",
+    "bytes": 205131,
+    "sha256": "0032bbac23c0f856f6ac3e35b58a07f34153f44aceb0cd7859e0e435b1dae1d5"
+  },
+  {
+    "path": "docs/diagrams/logical-data-model.svg",
+    "bytes": 26433,
+    "sha256": "464d7c84ea69b7fdf4f0e4b87600a0e320aa21f5e4c6a4eded9eb561eae63d39"
+  },
+  {
+    "path": "docs/macro-inventory.csv",
+    "bytes": 4599,
+    "sha256": "2388cbd4d8cf82bf72a7e0baf7c337235ab6a6487ad0e26713a567cbc9b5efed"
+  },
+  {
+    "path": "docs/publication-checklist.md",
+    "bytes": 1592,
+    "sha256": "ac6f2e025da25b56f7126180b741bad69ab9c60f22796b9509e6403f8ccd0845"
+  },
+  {
+    "path": "docs/technical-audit.md",
+    "bytes": 7676,
+    "sha256": "f6605d810630fbb2a5526cecdfb3fb42a30c205b0165900fd35753651e005cf9"
+  },
+  {
+    "path": "docs/test-plan.md",
+    "bytes": 2424,
+    "sha256": "e62bd4ca5fdd120b50f843566227edb7809fcec17f09f9e741f3f9a18fb6b699"
+  },
+  {
+    "path": "examples/README.md",
+    "bytes": 238,
+    "sha256": "28cda8d20c6db99e520d2865ef1933fc65d1688a743014ea81920ee31eb93987"
+  },
+  {
+    "path": "src/vba/README.md",
+    "bytes": 1432,
+    "sha256": "ad01eeeb6327f6d9903271c7fd5953a36968e8946cb07ad044a92cfb62356a0f"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet1.cls",
+    "bytes": 294,
+    "sha256": "496b9018e5d9c7b31b387b9b55fd77db64509e3e1dcb089bbf7ac1243ebf977e"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet10.cls",
+    "bytes": 295,
+    "sha256": "14736587503b7523aaa4e134a17c13c5aa326e9d2e3c9266c9245fd26cabb744"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet11.cls",
+    "bytes": 295,
+    "sha256": "c3c2f53f2c73cc0a5daac7be6e8b54b96c58c0c5218a2d7e37ed7feb7efc246d"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet12.cls",
+    "bytes": 295,
+    "sha256": "d878eba2f52949a78c445529e638e446e983d534adb5683db32d993e23e4be20"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet13.cls",
+    "bytes": 295,
+    "sha256": "63ef046809f73fc39d4d93bbc9bd03d20de06cc8c0232df4135ee484e8e37ddc"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet14.cls",
+    "bytes": 295,
+    "sha256": "20ae2c40c426780f787bf4c37f5ce18dd90c45616c7dc1e00c2f2935e88cccd5"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet15.cls",
+    "bytes": 295,
+    "sha256": "ae886c2ad88e1acc94c4c4f45fd95758e640db4528e57b09bf203cf1cbea2687"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet16.cls",
+    "bytes": 295,
+    "sha256": "8ae694316a0cc4c7f2776fc981c95c48f2aa4652f7922b1bcc443ceb532ecf0d"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet17.cls",
+    "bytes": 295,
+    "sha256": "7b76669ab79d08a55760b93e6bb18b79798314858032ba968f1267e55606d22d"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet18.cls",
+    "bytes": 295,
+    "sha256": "ca4b58abbee3706213ffe4606fbe5b08e7df68eb870cd90afd513b0bd4f48b52"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet2.cls",
+    "bytes": 294,
+    "sha256": "7ef1a12af4986478f6724ab842069946a9bba5aec1e5c32521f1a29fd5b165c1"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet3.cls",
+    "bytes": 294,
+    "sha256": "6b71b7fa3976100150e302e96d30fb2cbcf8b85b9c484b3e1ba00fb6fce5b801"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet4.cls",
+    "bytes": 294,
+    "sha256": "d2c6a4584ed239582ac5e676f72d5351bd342660050a97b1823fcd2a83554f49"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet5.cls",
+    "bytes": 294,
+    "sha256": "3e3e7ff5090184b21a9e3b7b371e8a0ad235e6f0d9c5437e7a6eb6fd9f8f0041"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet6.cls",
+    "bytes": 294,
+    "sha256": "66495095ccaca47d00d6cb8e8a9f1e3506cc0d89ae2709120f46a8e926c1ce46"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet7.cls",
+    "bytes": 294,
+    "sha256": "7a9bfaa45e5d2737700506b2bc9888612c3d501f4541f131fcfb6495bbe5c1c9"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet8.cls",
+    "bytes": 294,
+    "sha256": "fa05ada4e35fd4dc11fd5c5ca4f1174150d0b161dd705aeef7bd6ea36eb37ace"
+  },
+  {
+    "path": "src/vba/host-objects/Sheet9.cls",
+    "bytes": 294,
+    "sha256": "9baedc2264ab6cb8c721fb9df0d01d60dd5fce6c5ac34ac0b5fc3249f195988f"
+  },
+  {
+    "path": "src/vba/legacy/Module_RapportDI_legacy_review_only.bas",
+    "bytes": 37350,
+    "sha256": "0a712c288b863fdd8e8884bceaf33712cc128fb9ed4cd7eaccb16cfc73e6a436"
+  },
+  {
+    "path": "src/vba/modules/ThisWorkbook.cls",
+    "bytes": 704,
+    "sha256": "08330c72ba14de15b69fd1504cd56e358e2249b36784d5cf5fa616e8426c952f"
+  },
+  {
+    "path": "src/vba/modules/modAdmin.bas",
+    "bytes": 3664,
+    "sha256": "335e9c4028b8f2274b1debf3512b2a02533f8ef79c3c74116f666cfc52b000d8"
+  },
+  {
+    "path": "src/vba/modules/modConso.bas",
+    "bytes": 2826,
+    "sha256": "5b0e828f9a020b5a64781a6b6a1d3c7c0f749cd603b5500278c177c14b61ca02"
+  },
+  {
+    "path": "src/vba/modules/modDI.bas",
+    "bytes": 4826,
+    "sha256": "040698cd2d1f75e79989e564d75ec7e6950a7e5c72a021b71758f5343759945f"
+  },
+  {
+    "path": "src/vba/modules/modFicheDI.bas",
+    "bytes": 19954,
+    "sha256": "96296da990ba3a9094567830e8b817c4453488d50e053e665a9cd893492a0dec"
+  },
+  {
+    "path": "src/vba/modules/modMP.bas",
+    "bytes": 6508,
+    "sha256": "a213a2389002623f0aeda4559b2afe00237ea13fecd9f7aa241952c647dbb5bc"
+  },
+  {
+    "path": "src/vba/modules/modMain.bas",
+    "bytes": 5146,
+    "sha256": "63705c7051c087364a78dbb71732008045dd813e5028a74a3d5b2a6453f72306"
+  },
+  {
+    "path": "src/vba/modules/modStock.bas",
+    "bytes": 5886,
+    "sha256": "a783f0c685229ddc7da6d33b1985e90cfd55c6cdad57ba9aa542f4aca8db85d7"
+  },
+  {
+    "path": "src/vba/modules/modUtil.bas",
+    "bytes": 4650,
+    "sha256": "812187a960d42a186da7007e5a68a5198852f81848c3e40dc11352c588c51386"
+  }
+]

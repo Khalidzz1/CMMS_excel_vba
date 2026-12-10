@@ -1,0 +1,112 @@
+---
+title: GMAO Komax Alpha 355 - Logical Data Model
+---
+erDiagram
+    SPARE_PART ||--o{ STOCK_MOVEMENT : "Reference (candidate join)"
+    SPARE_PART ||--o{ MONTHLY_CONSUMPTION : "Reference (candidate join)"
+    SPARE_PART ||--o| STOCK_POLICY : "Reference (candidate join)"
+    APP_USER ||..o{ STOCK_MOVEMENT : "login text match"
+    APP_PARAMETERS ||..o{ STOCK_POLICY : "calculation inputs"
+    MAINTENANCE_PLAN ||..o{ PREVENTIVE_EXECUTION : "intervention and periodicity text"
+    INTERVENTION_REQUEST ||..o{ STOCK_MOVEMENT : "PDF list: DI number in comment"
+    EQUIPMENT_TYPE ||..o{ MACHINE : "type / parc context"
+    MACHINE ||..o{ INTERVENTION_REQUEST : "machine label text"
+    MACHINE ||..o{ PREVENTIVE_EXECUTION : "machine label text"
+    EQUIPMENT_TYPE ||..o| MAINTENANCE_KPI : "machine type label"
+
+    SPARE_PART {
+        string reference PK "candidate key"
+        string designation
+        string family
+        decimal unit_price
+        decimal stock_current "calculated"
+        string stock_status "calculated"
+    }
+    STOCK_POLICY {
+        string part_reference PK "candidate key"
+        decimal z_factor
+        decimal consumption_std_dev
+        decimal safety_stock_ss
+        decimal reorder_point_pc
+        decimal economic_order_qty_qe
+        decimal lead_time_dm
+    }
+    MONTHLY_CONSUMPTION {
+        string part_reference FK "candidate join"
+        string consumption_month
+        decimal quantity
+    }
+    STOCK_MOVEMENT {
+        date movement_date
+        string movement_time
+        string movement_type
+        string part_reference "text reference"
+        decimal quantity
+        decimal unit_price
+        decimal total_value
+        string user_login "text login"
+        string machine_area
+        string comment
+    }
+    APP_USER {
+        string login PK "candidate key"
+        string full_name
+        string role
+        string password_hash
+        boolean active
+        datetime last_login
+    }
+    APP_PARAMETERS {
+        string parameter_name PK "logical key"
+        string parameter_value
+    }
+    EQUIPMENT_TYPE {
+        string machine_type PK "logical label"
+        integer machine_count
+        string criticality
+        string preventive_action
+    }
+    MACHINE {
+        string machine_id PK "candidate key from Equipements"
+        string status
+        date last_preventive_date
+        string observation
+    }
+    INTERVENTION_REQUEST {
+        string di_number "row-generated identifier"
+        date request_date
+        string machine_label "text match to MACHINE; no FK"
+        string reporter "free text"
+        string description
+        string priority
+        string status
+        string technician "free text"
+        date close_date
+        decimal duration_hours
+        decimal spare_parts_cost "manual input on close"
+    }
+    MAINTENANCE_PLAN {
+        string section
+        string intervention
+        string periodicity
+        string prescriptions_parts
+    }
+    PREVENTIVE_EXECUTION {
+        string mp_number "row-generated identifier"
+        date execution_date
+        string machine_label "text match to MACHINE; no FK"
+        string intervention
+        string periodicity
+        string technician "free text"
+        string component_state
+        string observations
+    }
+    MAINTENANCE_KPI {
+        string machine_type "grouping label"
+        integer machine_count
+        integer breakdown_count
+        decimal downtime_hours
+        decimal mdt_hours
+        decimal mtbf_hours
+        decimal availability
+    }

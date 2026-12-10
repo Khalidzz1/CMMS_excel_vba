@@ -1,0 +1,95 @@
+digraph GMAO {
+  graph [rankdir=LR, bgcolor="#FFFFFF", pad="0.35", nodesep="0.42", ranksep="0.95", splines=ortho, compound=true, forcelabels=true, fontname="Arial", labelloc="t", labeljust="l", fontsize=22, fontcolor="#14283F", label="GMAO KOMAX ALPHA 355  |  MODÈLE DE DONNÉES LOGIQUE"];
+  node [shape=plain, fontname="Arial", margin=0];
+  edge [fontname="Arial", fontsize=9, color="#64748B", fontcolor="#475569", arrowsize=0.75, penwidth=1.5];
+
+  subgraph cluster_stock {
+    label="01  STOCK & APPROVISIONNEMENT"; labelloc="t"; labeljust="l"; fontsize=13; fontcolor="#1E4F8A"; color="#C8D9F1"; style="rounded,filled"; fillcolor="#F5F9FF"; penwidth=1.3; margin=18;
+    spare_part [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#183B56"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>SPARE_PART</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Pièces de rechange · TB_Stock</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>PK*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">reference</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">designation · family</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">unit_price</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#64748B" POINT-SIZE="9"><B>DERIVED</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">stock_current · status · reorder_qty</FONT></TD></TR>
+    </TABLE>>];
+    stock_policy [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#2D6CDF"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>STOCK_POLICY</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Paramètres de réapprovisionnement · Caracteristiques</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>PK/FK*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">part_reference</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">Z · consumption_std_dev</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">safety_stock_SS · reorder_point_PC</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">economic_order_qty_Qe · lead_time_Dm</FONT></TD></TR>
+    </TABLE>>];
+    monthly_consumption [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#2D6CDF"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>MONTHLY_CONSUMPTION</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Historique de consommation · Data_Conso</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>FK*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">part_reference</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>KEY*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">consumption_month</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">quantity</FONT></TD></TR>
+    </TABLE>>];
+    stock_movement [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#2D6CDF"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>STOCK_MOVEMENT</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Journal des mouvements · Mouvements</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>NO PK</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">transaction identifier absent</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">movement_date · movement_time · movement_type</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>FK*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">part_reference</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">quantity · unit_price · total_value</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#C27A17" POINT-SIZE="9"><B>TEXT</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">user_login · machine_area · comment</FONT></TD></TR>
+    </TABLE>>];
+  }
+
+  subgraph cluster_maintenance {
+    label="02  GESTION DE LA MAINTENANCE"; labelloc="t"; labeljust="l"; fontsize=13; fontcolor="#12645D"; color="#B9DDD6"; style="rounded,filled"; fillcolor="#F3FBF9"; penwidth=1.3; margin=18;
+    equipment_type [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#147D75"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>EQUIPMENT_TYPE</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Parc agrégé par type · Equipements A8:D22</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>KEY*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">machine_type (label)</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">machine_count · criticality</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">preventive_action</FONT></TD></TR>
+    </TABLE>>];
+    machine [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#147D75"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>MACHINE</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Machines individuelles · Equipements A25:D47</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>PK*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">machine_id (label)</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">status</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">last_preventive_date</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">observation</FONT></TD></TR>
+    </TABLE>>];
+    intervention_request [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#147D75"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>INTERVENTION_REQUEST</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Demandes correctives · DI</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>ID*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">DI_number (row-generated)</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">request_date · machine_label (free text)</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">reporter · description · priority · status</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">technician · close_date · duration_hours</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#C27A17" POINT-SIZE="9"><B>MANUAL</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">spare_parts_cost (saisie manuelle)</FONT></TD></TR>
+    </TABLE>>];
+    maintenance_plan [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#147D75"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>MAINTENANCE_PLAN</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Plan préventif · MP_Plans</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>ID*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">plan_row (derived, not stored)</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">section · intervention</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">periodicity · prescriptions_parts</FONT></TD></TR>
+    </TABLE>>];
+    preventive_execution [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#147D75"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>PREVENTIVE_EXECUTION</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Réalisations préventives · MP_Suivi</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>ID*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">MP_number (row-generated)</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">execution_date · machine_label (free text)</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">intervention · periodicity · technician</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">component_state · observations</FONT></TD></TR>
+    </TABLE>>];
+  }
+
+  subgraph cluster_cross {
+    label="03  RÉFÉRENTIELS & PILOTAGE"; labelloc="t"; labeljust="l"; fontsize=13; fontcolor="#63448F"; color="#D6C9EA"; style="rounded,filled"; fillcolor="#FAF8FD"; penwidth=1.3; margin=18;
+    app_user [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#7353A6"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>APP_USER</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Comptes utilisateurs · Data_Users</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>PK*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">login</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">full_name · role · active</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">password_hash · last_login</FONT></TD></TR>
+    </TABLE>>];
+    app_parameters [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#7353A6"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>APP_PARAMETERS</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Paramètres généraux · Parametres</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>KEY*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">parameter_name</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">parameter_value</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">service_level · order_cost · holding_rate</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">lead_time · labor_rate · machine_rate</FONT></TD></TR>
+    </TABLE>>];
+    maintenance_kpi [label=<<TABLE BORDER="1" COLOR="#D7E0EA" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+      <TR><TD ALIGN="LEFT" BGCOLOR="#7353A6"><FONT COLOR="#FFFFFF" POINT-SIZE="13"><B>MAINTENANCE_KPI</B></FONT><BR/><FONT COLOR="#D8E5F1" POINT-SIZE="9">Indicateurs agrégés · KPI</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#2563EB" POINT-SIZE="9"><B>GROUP*</B></FONT>  <FONT COLOR="#253247" POINT-SIZE="10">machine_type label</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">machine_count · breakdown_count</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">downtime_hours · MDT · MTBF</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#4B5B70" POINT-SIZE="10">availability</FONT></TD></TR>
+    </TABLE>>];
+  }
+
+  // Shared reference joins (candidate logical keys; not enforced by Excel)
+  spare_part -> stock_movement [xlabel="1  →  0..*  |  Reference", color="#2D6CDF", fontcolor="#2456A5", minlen=2];
+  spare_part -> monthly_consumption [xlabel="1  →  0..*  |  Reference", color="#2D6CDF", fontcolor="#2456A5", minlen=2];
+  spare_part -> stock_policy [xlabel="1  →  0..1  |  Reference", color="#2D6CDF", fontcolor="#2456A5", minlen=1];
+  // Text-only / convention-based associations
+  app_user -> stock_movement [xlabel="login / utilisateur (texte)", style=dashed, color="#C27A17", fontcolor="#9A5B0B", constraint=false];
+  maintenance_plan -> preventive_execution [xlabel="intervention + périodicité", style=dashed, color="#C27A17", fontcolor="#9A5B0B", minlen=1];
+  intervention_request -> stock_movement [xlabel="PDF : commentaire citant le N° DI", style=dashed, color="#C27A17", fontcolor="#9A5B0B", constraint=false, minlen=2];
+  equipment_type -> machine [xlabel="type / parc individuel (association de contexte)", style=dashed, color="#C27A17", fontcolor="#9A5B0B", minlen=1];
+  machine -> intervention_request [xlabel="machine_label (texte)", style=dashed, color="#C27A17", fontcolor="#9A5B0B", constraint=false];
+  machine -> preventive_execution [xlabel="machine_label (texte)", style=dashed, color="#C27A17", fontcolor="#9A5B0B", minlen=1];
+  equipment_type -> maintenance_kpi [xlabel="type machine (libellé)", style=dashed, color="#C27A17", fontcolor="#9A5B0B", minlen=1];
+  // Parameter dependency (calcul inputs)
+  app_parameters -> stock_policy [xlabel="paramètres de calcul", style=dotted, color="#7353A6", fontcolor="#63448F", constraint=false];
+
+  legend [shape=note, style="filled", fillcolor="#F8FAFC", color="#CBD5E1", fontname="Arial", fontsize=10, fontcolor="#334155", margin="0.16,0.12", label="LÉGENDE
+Bleu continu : jointure par référence de pièce
+Orange pointillé : rapprochement par texte / libellé
+Violet pointillé : paramètre utilisé dans un calcul
+PK* / FK* : clé logique candidate, non imposée par Excel"];
+  limits [shape=note, style="filled", fillcolor="#FFF9EC", color="#E6C98A", fontname="Arial", fontsize=10, fontcolor="#6F4B12", margin="0.16,0.12", label="POINTS DE VIGILANCE
+• Les champs machine de DI et MP_Suivi sont du texte libre (rapprochement possible avec MACHINE, sans FK).
+• Equipements indique 23 Komax 355 dans le parc, mais liste 22 identifiants individuels : écart à vérifier.
+• Les numéros DI / MP sont dérivés des lignes ; Mouvements ne possède pas d’ID de transaction.
+• Le lien DI–mouvements sert à lister les pièces sur le PDF ; le coût PDR de DI est saisi manuellement.
+• Data_Conso est stockée en format large (1 colonne par mois).
+• KPI contient des agrégats, pas le détail des événements de panne."];
+  maintenance_kpi -> limits [style=invis, weight=0.1];
+  legend -> limits [style=invis, weight=0.1];
+}
